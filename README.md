@@ -1,71 +1,177 @@
-# Tremplin
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1F1C,50:0E5E55,100:2BB3A0&height=240&section=header&text=Tremplin&fontSize=72&fontColor=ffffff&fontAlignY=36&animation=fadeIn&desc=Your%20learning%20and%20career%20platform%2C%20run%20by%20AI%20agents%20on%20your%20own%20machine&descSize=19&descAlignY=58&descColor=E3F6F2" width="100%" alt="Tremplin: a learning and career platform run by AI agents" />
+
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=900&color=2BB3A0&center=true&vCenter=true&width=760&height=46&lines=A+Council+of+agents+designs+your+program.;A+Lesson+Factory+writes+and+fact-checks+every+lesson.;Your+notes+become+the+memory+of+your+tutors.;Agents+propose.+You+decide.;Everything+runs+on+your+computer." alt="A Council of agents designs your program. A Lesson Factory writes and fact-checks every lesson. Agents propose, you decide." /></a>
+
+<p>
+<img src="https://img.shields.io/badge/LangGraph-agents-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangGraph" />
+<img src="https://img.shields.io/badge/FastAPI-async-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+<img src="https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" />
+<img src="https://img.shields.io/badge/Qdrant-vectors-DC244C?style=for-the-badge" alt="Qdrant" />
+<img src="https://img.shields.io/badge/MCP-server-6C63FF?style=for-the-badge" alt="MCP server" />
+<img src="https://img.shields.io/badge/Docker-local--first-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker, local-first" />
+</p>
+
+<p>
+<a href="https://github.com/Ruldane/resume-studio"><img src="https://img.shields.io/badge/Works_with-Resume_Studio-0E5E55?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Works with Resume Studio" /></a>
+</p>
+
+**[What it does](#-what-tremplin-does) · [A look inside](#-a-look-inside) · [Tremplin + Resume Studio](#-tremplin--resume-studio) · [How it works](#%EF%B8%8F-how-everything-works) · [Setup](#setup) · [MCP](#mcp-access-for-claude-code-and-codex) · [Development](#development)**
+
+</div>
+
+---
 
 Tremplin is a local learning and career platform powered by AI agents. It runs in Docker
 and uses a React interface, a FastAPI backend, SQLite, and Qdrant. You can run it as a
 personal workspace or enable Google sign-in to share an installation with a few people.
 
-See the [product specification](SPEC.md), [decision log](DECISIONS.md), and
+You give it a goal. A **Council** of agents debates how to get there and proposes a program. A **Lesson Factory**
+researches, writes and fact-checks every lesson. Tutors, quizzes, a sandboxed IDE, a daily podcast and spaced review
+turn the program into a habit, and everything you learn becomes **evidence** you can use when you apply for a job.
+Agents do the legwork; every decision that matters waits for you.
+
+<div align="center">
+
+| 🤖 **36** | 🎭 **39** | 🧩 **73** | 🔌 **411** | ⏰ **15** | 🧪 **1,291** |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| agent workflows (LangGraph) | agent roles with their own prompts | features, one folder each side | MCP actions with access levels | scheduled jobs | test files, plus 62 Playwright journeys |
+
+</div>
+
+See the [product specification](SPEC.md), [decision log](DECISIONS.md) (300+ recorded decisions), and
 [implementation plans](docs/superpowers/plans/) for details. For moving to another
 computer or restoring a backup, see the
 [installation and migration guide](docs/INSTALLATION-ET-MIGRATION.md).
 
-## What Tremplin does
+---
 
-### Turn a goal into a study plan
+## ✨ What Tremplin does
 
-Set a learning goal and tell Tremplin when you can study. The Council works through
-the options and proposes a program. Review the proposal, make changes, and approve it
-when it fits. The Lesson Factory writes and checks lessons, and the program brings
-lessons, quizzes, spaced review, and practical projects into a schedule. You can study
-with the Tutor and track progress in the skills map.
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 🎓 Learn
+
+- **Learning Council** turns a goal and your availability into a program proposal you can change or approve.
+- **Lesson Factory** writes every lesson from 3–6 sources it kept, then checks it.
+- Quizzes, flashcards with **spaced review**, a Tutor, a professor in each lesson, a daily **podcast** and a **book**
+  of your program.
+- **Skills map** and **knowledge galaxy** show what you know and what is missing.
+
+</td>
+<td width="33%" valign="top">
+
+### 🛠️ Practise
+
+- A **Python IDE** whose code runs in an isolated container without network access.
+- An agent writes exercises, reviews your code and **proposes** fixes you accept or refuse.
+- **Projects**, missions, on-call incident drills, code trials and system-design sessions.
+- A **portfolio** and proof packets collect the evidence of what you built.
+
+</td>
+<td width="33%" valign="top">
+
+### 🚀 Get hired
+
+- Import a **résumé or LinkedIn profile** into a master profile.
+- Save **job postings**, compare them with your skills and plan the gaps.
+- Tailor an **application kit**, face a simulated **hiring committee**, practise **interviews**.
+- A **market radar** and a daily brief keep you on track.
+
+</td>
+</tr>
+</table>
+
+---
+
+## 📸 A look inside
+
+<p align="center">
+  <img src="docs/readme/program-week.png" width="100%" alt="A six-week program, week 1 laid out day by day: each task has its type, its duration and a done criterion, within the week's time cap.">
+  <br><sub><b>A program, week by week.</b> Every task is placed on a day that has room for it, and the week stays under its time cap.</sub>
+</p>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/readme/quiz.png" alt="A module quiz with multiple-choice questions on prompts and structured output.">
+<br><sub><b>A quiz per module.</b> 80% validates the skill; a miss adds reviews to your schedule.</sub>
+</td>
+<td width="50%" valign="top">
+<img src="docs/readme/posting-gap.png" alt="A job posting compared with the profile: a match score and, for each required skill, the week of the program that covers it.">
+<br><sub><b>A posting against your skills.</b> Each gap shows the program week that covers it, or can be added to it.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/readme/applications.png" alt="The application tracking board with columns from To apply to Withdrawn, a response rate and an average response time.">
+<br><sub><b>Applications tracking.</b> A board by status, response rate, response time and follow-ups due.</sub>
+</td>
+<td width="50%" valign="top">
+<img src="docs/readme/mcp-access.png" alt="The MCP access page: one switch turns all access on or off, then the local relay and the tokens.">
+<br><sub><b>MCP access.</b> One switch for everything, scoped tokens, and a history you can undo.</sub>
+</td>
+</tr>
+</table>
+
+<sub>Captured on the end-to-end test server, with fake providers and invented data: the profile, Northwind Robotics and
+the other companies are fictional.</sub>
+
+---
+
+## 🤝 Tremplin + Resume Studio
+
+[**Resume Studio**](https://github.com/Ruldane/resume-studio) is Tremplin's sister project: an evidence-led CV and
+application studio where every change the AI proposes to a tailored CV must cite a confirmed fact. The two apps stay
+separate and talk through **Tremplin's MCP server**, with a token you create in Tremplin and scope yourself.
+
+- **What you learn becomes evidence.** Resume Studio reads your Tremplin learning record (quizzes, study sessions,
+  programs) and turns it into *proposed* claims. You confirm each one before it can appear in a CV. A program in
+  progress is worded as "currently following", never as mastery, and rows that came from your CV are skipped so
+  nothing is counted twice.
+- **What a job asks for becomes a learning plan.** When an application shows missing skills, Resume Studio sends the
+  posting to your Tremplin, relaunches the gap analysis and asks Tremplin to plan the top missing skills. Tremplin
+  proposes; you confirm the plan in Tremplin.
+- **Nothing leaves for an employer.** Both directions only touch your own two apps.
 
 ```mermaid
-flowchart LR
-    Goal["Goal and availability"] --> Council["Council proposes a program"]
-    Council --> Review{"You review the proposal"}
-    Review -->|Request changes| Council
-    Review -->|Approve| Factory["Lesson Factory writes and checks lessons"]
-    Factory --> Study["Lessons, quizzes, practice, and review"]
-    Study --> Skills["Skills and evidence"]
+flowchart TB
+    subgraph T["🎓 Tremplin — learn"]
+        direction LR
+        TL["Quizzes · study sessions · programs"]
+        TP["Postings + gap analysis"]
+        TG["Learning plan<br/>for the missing skills"]
+        TP --> TG
+    end
+    subgraph R["📄 Resume Studio — apply"]
+        direction LR
+        RE["Evidence claims<br/>(you confirm each one)"]
+        RA["Application<br/>requirement matching"]
+        RC["Tailored CV + letter<br/>every change cites a claim"]
+        RE --> RC
+        RA --> RC
+    end
+    TL -- "MCP · skill_transfer_list_proofs" --> RE
+    RA -- "MCP · postings_write_posting<br/>gap_plan_missing_skills" --> TP
+    TG -. "you learn, the record grows" .-> TL
+
+    classDef t fill:#0E5E55,stroke:#2BB3A0,color:#fff
+    classDef r fill:#3B2F8F,stroke:#8B85FF,color:#fff
+    class TL,TP,TG t
+    class RE,RA,RC r
 ```
 
-### Practice coding and collect evidence
+The loop closes on its own: apply → discover a gap → learn it in Tremplin → the new learning comes back to Resume
+Studio as evidence → the next CV is stronger, and every line of it is still true.
 
-Use the built-in IDE to work through exercises and run your code in an isolated
-container. An agent can review the exercise and propose a fix for you to inspect and
-accept. Save practical projects and evidence of your skills in your portfolio. The
-Brain keeps your notes and source documents searchable across sessions.
+---
 
-### Plan your next career move
+## ⚙️ How everything works
 
-Import a résumé or LinkedIn profile to build a master profile. Save a job posting from a
-link or paste its text, compare its requirements with your profile, then prepare a
-targeted application and practice for interviews. Tremplin keeps the original profile
-and application work in your workspace so you can revisit them as your goals change.
-
-On the postings page, **Ask about offers** opens your saved chats. Ask when a posting
-was added, whether you applied, who you have saved as a contact, or which skills to
-work on. The assistant uses the data in your Tremplin workspace.
-
-```mermaid
-flowchart LR
-    Resume["Résumé or LinkedIn profile"] --> Profile["Master profile"]
-    Profile --> Gap["Compare skills with requirements"]
-    Posting["Saved job posting"] --> Gap
-    Gap --> Application["Tailor and track the application"]
-    Gap --> Interview["Practice interviews"]
-```
-
-### Follow agent work from the browser or an MCP client
-
-The browser shows agents' progress, sources, and questions while a workflow runs.
-Claude Code and Codex can also start workflows and follow their sessions through the
-local MCP server. You choose the tools a token can use. Actions that require your
-approval wait for you in Tremplin.
-
-## How Tremplin works
-
-### The pieces
+### 🏗️ The pieces
 
 Everything runs on your computer. The browser talks to one FastAPI backend, which holds
 the business rules and stores your workspace in SQLite. Qdrant stores the vectors that make
@@ -76,17 +182,114 @@ small relay, installed outside Docker, connects the parts that live on your comp
 
 ```mermaid
 flowchart LR
-    Browser["Browser (React)"] <-->|"HTTP and WebSocket"| API["FastAPI backend"]
-    MCPClient["Claude Code or Codex"] <-->|"MCP"| API
-    API --> SQLite[("SQLite: your workspace")]
-    API --> Qdrant[("Qdrant: search vectors")]
-    API --> Ollama["Ollama: bge-m3 embeddings"]
-    API --> Sandbox["IDE sandbox container"]
-    API --> LLM["Model providers or played steps"]
-    Relay["Relay on your computer"] -->|"Brain sync and played steps"| API
+    Browser["🖥️ Browser<br/>React 19 · TanStack Query"] <-->|"HTTP + WebSocket"| API["⚡ FastAPI backend<br/>routers → services → repositories"]
+    MCPClient["🤖 Claude Code · Codex<br/>Resume Studio"] <-->|"MCP + scoped token"| API
+    API --> SQLite[("🗄️ SQLite<br/>your workspace")]
+    API --> Qdrant[("🧭 Qdrant<br/>search vectors")]
+    API --> Ollama["🦙 Ollama<br/>bge-m3 embeddings"]
+    API --> Sandbox["📦 IDE sandbox<br/>no network"]
+    API --> LLM["🧠 Model providers<br/>or played steps"]
+    API --> Search["🔎 SearXNG · Brave<br/>Gotenberg"]
+    Relay["🔁 Relay on your computer"] -->|"Brain sync + played steps"| API
+
+    classDef core fill:#0E5E55,stroke:#2BB3A0,color:#fff
+    classDef store fill:#1F2937,stroke:#2BB3A0,color:#fff
+    class API core
+    class SQLite,Qdrant store
 ```
 
-### What happens when you launch a workflow
+### 🔄 The learning loop
+
+```mermaid
+flowchart TB
+    Goal(["🎯 Goal + availability"]) --> Council["🏛️ Learning Council<br/>debates and proposes"]
+    Council --> Choice{"👤 You choose,<br/>edit or ask again"}
+    Choice -->|"another round"| Council
+    Choice -->|"approve"| Factory["🏭 Lesson Factory<br/>writes + verifies each lesson"]
+    Factory --> Study["📚 Lessons · quizzes · flashcards<br/>IDE · podcast · book"]
+    Study --> Skills["🗺️ Skills map + evidence"]
+    Skills --> Replan["🔁 Replan when life happens"]
+    Replan --> Study
+    Skills --> Career["🚀 Postings · gaps · applications"]
+    Career -->|"missing skills"| Goal
+
+    classDef human fill:#B45309,stroke:#F59E0B,color:#fff
+    class Choice human
+```
+
+### 🏛️ Inside the Learning Council
+
+The Moderator frames your goal and asks you to confirm the framing (first checkpoint). The Scout researches sources
+and spots practitioners worth following. Four debaters (Strategist, Practitioner, Scout and Skeptic) argue in rounds,
+the Scribe writes the prerequisites and the minutes, and the Strategist turns them into proposals. You choose one,
+edit it, or ask for another round (second checkpoint).
+
+```mermaid
+flowchart TB
+    F["🎙️ Moderator<br/>frames the goal"] --> C1{"👤 Checkpoint 1<br/>framing OK?"}
+    C1 --> S["🔭 Scout<br/>plan · search · read · judge"]
+    S --> D["💬 Debate rounds<br/>Strategist · Practitioner · Scout · Skeptic"]
+    D --> M["📝 Scribe<br/>prerequisites + minutes"]
+    M --> P["♟️ Strategist<br/>program proposals"]
+    P --> C2{"👤 Checkpoint 2<br/>your choice"}
+    C2 -->|"another round"| D
+    C2 -->|"chosen"| Out(["📅 Program"])
+
+    classDef human fill:#B45309,stroke:#F59E0B,color:#fff
+    class C1,C2 human
+```
+
+### 🏭 Inside the Lesson Factory
+
+For each module of an approved program, the Scout keeps 3 to 6 sources, the Writer drafts only from them, and the
+Verifier runs deterministic checks (structure, citations, copied passages) before a model checks the claims. Two
+revisions at most: then the lesson is published or marked as failed, never quietly shipped.
+
+```mermaid
+flowchart LR
+    B(["📦 Module brief"]) --> SC["🔭 Scout<br/>search · read · judge"]
+    SC --> PK{"3–6 sources kept?"}
+    PK -->|"none"| FAIL["❌ Marked as failed"]
+    PK -->|"yes"| W["✍️ Writer<br/>drafts from the sources only"]
+    W --> V["🔍 Verifier<br/>1. deterministic checks<br/>2. model checks the claims"]
+    V -->|"compliant"| PUB["✅ Published"]
+    V -->|"problems, revisions < 2"| W
+    V -->|"still failing"| FAIL
+    PUB --> N(["➡️ Next module"])
+    FAIL --> N
+
+    classDef ok fill:#047857,stroke:#34D399,color:#fff
+    classDef ko fill:#9F1239,stroke:#FB7185,color:#fff
+    class PUB ok
+    class FAIL ko
+```
+
+### 💼 The career pipeline
+
+```mermaid
+flowchart LR
+    CV["📄 Résumé or LinkedIn"] --> Cap["cv_capture<br/>master profile"]
+    Post["🔗 Job posting<br/>link or text"] --> Gap["gap_analysis<br/>skills vs requirements"]
+    Cap --> Gap
+    Radar["📡 market_radar"] --> Post
+    Gap --> Kit["application_kit<br/>CV · letter · answers"]
+    Said(["💬 I applied to X yesterday"]) --> Intake["application_intake<br/>you confirm the record"]
+    Intake --> Track["📌 Application tracking<br/>reminders · stats"]
+    Kit --> Track
+    Kit --> Review["cv_review"]
+    Kit --> Committee["hiring_committee<br/>4 personas · 2 rounds · vote"]
+    Kit --> Interview["interview<br/>practice and debrief"]
+    Gap -->|"missing skills"| Learn(["🎓 back to the learning loop"])
+
+    classDef agent fill:#3B2F8F,stroke:#8B85FF,color:#fff
+    class Cap,Gap,Intake,Kit,Review,Committee,Interview,Radar agent
+```
+
+The hiring committee is a good example of the house style: four personas read the CV against the offer, speak in a
+fixed rotation over two rounds and vote. Code, not a model, decides the speaking order and the verdict (majority; a
+tie gives "maybe"), and the committee makes at most 17 model calls.
+
+### 🚦 What happens when you launch a workflow
 
 Each workflow (the Council, the Lesson Factory, a résumé review, an interview) is a graph
 of agents. When you launch one, the backend creates a session, returns its id at once, and
@@ -98,24 +301,26 @@ history are saved in your workspace, so you can close the tab and come back.
 
 ```mermaid
 sequenceDiagram
-    participant You
-    participant API as Backend
-    participant Graph as Agent graph
-    participant Model
+    autonumber
+    actor You
+    participant API as ⚡ Backend
+    participant Graph as 🕸️ Agent graph
+    participant Model as 🧠 Model
     You->>API: Launch a workflow
-    API-->>You: session_id
+    API-->>You: session_id (immediately)
     API->>Graph: Run in the background
     loop Each agent step
         Graph->>Model: Prompt for the agent's tier
-        Model-->>Graph: Answer
-        Graph-->>You: Progress over WebSocket
+        Model-->>Graph: Answer (checked against a schema)
+        Graph-->>You: Progress, sources, costs over WebSocket
     end
     Graph-->>You: Question or approval needed
+    Note over Graph: Paused on a checkpoint.<br/>Close the tab, come back later.
     You->>Graph: Your decision
     Graph-->>You: Result saved in your workspace
 ```
 
-### Who runs the agents
+### 🎭 Who runs the agents
 
 The **Who runs the agents** menu chooses where the model answers come from, globally or for
 a single launch:
@@ -131,9 +336,109 @@ a single launch:
   launch costs nothing in Tremplin. Tremplin still checks every answer and keeps the
   approvals for you.
 
+```mermaid
+sequenceDiagram
+    autonumber
+    participant T as ⚡ Tremplin
+    participant R as 🔁 Relay
+    participant C as 🤖 Claude Code / Codex
+    T->>T: Graph reaches a played step,<br/>writes the agent's brief
+    loop every 2 minutes
+        R->>T: Anything to play?
+    end
+    R->>C: Start claude -p in the background
+    C->>T: agents_play_brief
+    T-->>C: Brief, sources, output schema
+    C->>T: agents_play_submit
+    T->>T: Validate the answer,<br/>resume the graph
+    Note over T: Approvals still wait for you
+```
+
 See [relay/README.md](relay/README.md) to install and pair the relay.
 
-### The Brain: how your notes are connected
+### 🔌 The MCP server: Tremplin as a toolbox for your agents
+
+Tremplin is also an **MCP server**. Claude Code, Codex and Resume Studio connect to `http://127.0.0.1:8000/mcp` and get
+**411 actions** across the features: read your progress, add a job posting, prepare a program and its quizzes, run code
+in the IDE, launch a workflow and follow it, or *play* the agents of a workflow with their own model.
+
+**What an agent can do with it**
+
+| | Examples |
+|---|---|
+| 📖 Read | your programs, lessons, quiz attempts, skills map, postings, applications, costs, the Brain |
+| ✍️ Prepare | a learning goal, a program and its quizzes, a job posting, an IDE exercise, notes and fix proposals |
+| 🚀 Launch | any workflow (`graph_<name>` or a feature route such as `postings_add_posting`), then follow it with `sessions_get_session` |
+| 🎭 Play | each agent step of a workflow with its own model (`agents_play_brief` → `agents_play_submit`), at no cost in Tremplin |
+| 🧪 Practise | read an exercise, run code in the sandbox, propose a fix tied to the file's SHA-256 so you review it |
+
+**How a call works.** There is no second API behind MCP. Each tool is declared next to its feature (`mcp.py`) and maps
+to a real route of the app: the call becomes **the same HTTP request the interface sends**, made in-process under the
+token's identity. Same validation, same per-account isolation, same business rules.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as 🤖 Claude Code · Codex<br/>Resume Studio
+    participant E as 🔌 /mcp endpoint
+    participant G as 🛂 Gate
+    participant D as 📮 Dispatcher
+    participant A as ⚡ The app's own route
+    C->>E: tools/call + Bearer tmcp_…
+    E->>G: master switch on? token valid,<br/>in scope, not expired? limits?
+    G-->>C: 401 · 403 · 429 retry_after
+    G->>D: allowed
+    alt Level 1 · read
+        D->>A: internal request
+    else Level 2 · write you can undo
+        D->>A: internal request, every row change recorded
+    else Level 3 · needs you
+        D->>D: file a "To confirm" request<br/>(nothing is sent yet)
+        D-->>C: pending_confirmation
+    end
+    A-->>D: response
+    D-->>C: {ok, data, notice}<br/>web text fenced as untrusted, keys masked
+```
+
+**The four access levels.** Every action declares one, and you choose the scope, the access mode (read-only by
+default) and the expiry (1, 7, 30 or 90 days) of each token. The master switch is off until you turn it on.
+
+```mermaid
+flowchart LR
+    L1["1️⃣ Read<br/>answers at once"] --> L2["2️⃣ Write you can undo<br/>from the MCP history"] --> L3["3️⃣ 'To confirm' request<br/>you approve within 24 h"] --> L4["4️⃣ App only<br/>sign-in · keys · models · tokens"]
+    classDef l1 fill:#047857,stroke:#34D399,color:#fff
+    classDef l2 fill:#0E5E55,stroke:#2BB3A0,color:#fff
+    classDef l3 fill:#B45309,stroke:#F59E0B,color:#fff
+    classDef l4 fill:#9F1239,stroke:#FB7185,color:#fff
+    class L1 l1
+    class L2 l2
+    class L3 l3
+    class L4 l4
+```
+
+- **Level 2 undo is real.** While a level 2 call runs, every row it adds, changes or deletes is recorded with its state
+  before and after. Undo restores them in one transaction, only if each row is still as the call left it; otherwise it
+  refuses with a 409 and writes nothing.
+- **Level 3 waits for you.** Deleting, sending, writing to the master profile, answering a quiz, rating a flashcard or
+  submitting work opens a **To confirm** request with a full preview. Nothing happens before your click.
+- **Level 4 never goes through MCP.** Sign-in, API keys, model settings, tokens and pairing stay in the app.
+- **Untrusted text stays data.** Fields that come from the web or a third party (postings, page extracts) are wrapped
+  in `<donnee_non_fiable>` fences that a trapped text cannot close, and any key-like string is masked.
+- **Limits per token**: 60 calls and 10 writes per minute, 1,000 calls and 100 writes per rolling 24 hours, 20 level 3
+  requests a day, 2 code runs per minute, and 30 workflow launches per account per day.
+- **Nothing slips through.** A coverage test reads the real routes and graphs of the app: each one is declared with its
+  action and level, or excluded with a reason. A new route without an MCP decision fails the test suite.
+
+Connect Claude Code in one line, with a token created in **Settings > MCP access**:
+
+```bash
+claude mcp add --transport http tremplin http://127.0.0.1:8000/mcp --header "Authorization: Bearer tmcp_…"
+```
+
+The [MCP guide](docs/mcp/AGENTS.md) is written for the agent itself: rules of conduct, levels, limits, how to play a
+workflow and how to propose a fix in the IDE.
+
+### 🧠 The Brain: how your notes are connected
 
 The Brain makes your own notes and documents (for example an Obsidian vault) part of
 Tremplin's memory. You declare folders on the **Brain** page and connect the sync relay.
@@ -146,13 +451,13 @@ delete is replaced or removed at the next sync, and older versions stop being se
 
 ```mermaid
 flowchart LR
-    Folders["Folders on your computer"] --> Relay["Sync relay"]
-    Relay -->|"Changed files, own token"| Sync["Backend: Brain sync"]
-    Sync --> Index["Text extraction and bge-m3 vectors"]
-    Index --> Qdrant[("Qdrant, per account")]
-    Qdrant --> Librarian["Ask the Brain (librarian)"]
-    Qdrant --> Tutor["Learning conversations, podcast, book"]
-    Qdrant --> Galaxy["Knowledge galaxy and Memory"]
+    Folders["📁 Folders on your computer"] --> Relay["🔁 Sync relay"]
+    Relay -->|"Changed files, own token"| Sync["⚡ Backend: Brain sync"]
+    Sync --> Index["Text extraction +<br/>bge-m3 vectors"]
+    Index --> Qdrant[("🧭 Qdrant, per account")]
+    Qdrant --> Librarian["📚 Ask the Brain (librarian)"]
+    Qdrant --> Tutor["🎓 Learning conversations,<br/>podcast, book"]
+    Qdrant --> Galaxy["🌌 Knowledge galaxy and Memory"]
 ```
 
 The indexed notes are then used across the app:
@@ -166,6 +471,25 @@ The indexed notes are then used across the app:
 
 The Brain page shows the relay status: connected when the relay has called in the last ten
 minutes, with the import progress and an estimate for the remaining files.
+
+### ⏰ While you sleep
+
+Fifteen scheduled jobs keep the workspace alive without a single click: the **daily brief** and the **daily podcast**,
+**lessons due** and **reminders**, the **weekly review**, **skill snapshots**, the **market radar**, a monthly
+**ATS refresh** (a research session on how applicant tracking systems read a CV), the **reading stack**, **lesson updates** when sources change, **project briefs**, your own
+**routines**, the **book** refresh, and housekeeping for vectors and MCP tokens.
+
+### 🧱 Built to stay honest
+
+- **One folder per feature, on both sides**, with matching names; a new feature is one folder plus one line in each
+  registry. Import contracts are enforced by import-linter in the pre-commit hooks: features never reach into another feature's internals.
+- **Contract first**: the backend and the frontend share only `contracts/openapi.json`; frontend types are generated
+  from it.
+- **Every table is scoped to its owner** and every route has a two-user isolation test.
+- **Tests never call a real model**: scripted models and fake providers, including in the Playwright journeys.
+- **Plain code where an answer must not vary**: revision caps, debate rounds, verdicts, daily launch limits.
+
+---
 
 ## Setup
 
